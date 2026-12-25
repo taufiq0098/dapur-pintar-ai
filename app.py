@@ -1,12 +1,13 @@
+"""Frontend Streamlit. Jalankan: python -m streamlit run app.py"""
 from html import escape
 
 import altair as alt
 import pandas as pd
 import streamlit as st
 
+import akun
 import planner as p
 
-DATA = p.CSV.with_name("data_saya.csv")
 COLS = ["aksi", "menit", "koki", "kompor", "prasyarat", "menu"]
 
 # tema ditulis otomatis; berlaku setelah aplikasi dijalankan ulang
@@ -33,7 +34,7 @@ st.markdown("""<style>
 .hero .pill{display:inline-block;background:#1e293b;color:#fff;border-radius:40px;padding:7px 18px;font-size:.85rem}
 .hero .title{font-size:clamp(2.6rem,7vw,5.2rem);font-weight:900;line-height:1.1;letter-spacing:-2px;margin:14px 0 6px;background:linear-gradient(90deg,#60a5fa,#22d3ee,#34d399);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .sub{font-size:1.15rem;color:#94a3b8}
-.hero .chip{display:inline-block;background:#111b2e;border:1px solid #22d3ee55;border-radius:10px;padding:8px 18px;margin:14px 4px 0;font-weight:600;box-shadow:0 8px 20px #2563eb1f}
+.hero .chip{display:inline-block;color:#e2e8f0;background:#111b2e;border:1px solid #22d3ee55;border-radius:10px;padding:8px 18px;margin:14px 4px 0;font-weight:600;box-shadow:0 8px 20px #2563eb1f}
 [class*="st-key-kartu"]{background:#111b2ecc;backdrop-filter:blur(18px);border:1px solid #22d3ee33;border-radius:18px;padding:26px;box-shadow:0 24px 60px #2563eb22}
 [data-testid="stForm"]{border:none;padding:0}
 h3{font-weight:800}
@@ -52,10 +53,16 @@ h3{font-weight:800}
 .step{display:flex;gap:16px;align-items:center;background:#111b2e;border:1px solid #22d3ee33;border-radius:14px;padding:10px 20px 10px 10px;margin-bottom:10px;box-shadow:0 8px 22px #2563eb1a}
 .step i{background:linear-gradient(135deg,#2563eb,#0891b2);color:#fff;font-style:normal;font-weight:800;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;flex:none}
 .step b{flex:1}.step small{background:#0e3a4a;color:#67e8f9;border-radius:20px;padding:5px 14px;font-weight:600}
+.fitur{background:#111b2e;border:1px solid #22d3ee33;border-radius:18px;padding:22px;min-height:180px;margin-bottom:8px}
+.fitur i{font-style:normal;font-weight:900;color:#22d3ee;font-size:1.6rem}.fitur b{display:block;color:#e2e8f0;font-size:1.15rem;margin:8px 0}.fitur p{color:#94a3b8;margin:0}
 </style><div class="hero"><span class="pill">AI Planning × Heuristic Search</span>
 <div class="title">Dapur Pintar AI</div>
 <div class="sub">Tulis pekerjaanmu, biar AI yang mengatur urutannya.</div>
 <span class="chip">01  Isi</span><span class="chip">02  Susun</span><span class="chip">03  Masak</span></div>""", unsafe_allow_html=True)
+
+
+user = akun.gerbang()
+DATA = p.CSV.with_name(f"data_{user}.csv")  # tiap akun punya daftar sendiri
 
 
 def simpan():

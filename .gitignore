@@ -1,2 +1,3 @@
 __pycache__/
-data_saya.csv
+data_*.csv
+users.csv
