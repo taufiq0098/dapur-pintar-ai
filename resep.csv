@@ -1,0 +1,12 @@
+aksi,menit,koki,kompor,prasyarat,menu
+Potong bumbu,5,1,0,,
+Masak nasi goreng,8,1,1,Potong bumbu,Nasi goreng
+Goreng telur,4,1,1,,Telur ceplok
+Rebus air,8,0,1,,
+Seduh teh,2,1,0,Rebus air,Teh manis
+Potong sayur,6,1,0,,
+Rebus kuah sop,10,0,1,,
+Masak sop,7,0,1,Potong sayur;Rebus kuah sop,Sayur sop
+Bumbui tempe,3,1,0,,
+Rendam tempe,10,0,0,Bumbui tempe,
+Goreng tempe,6,1,1,Rendam tempe,Tempe goreng
